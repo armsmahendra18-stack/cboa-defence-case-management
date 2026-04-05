@@ -1,6 +1,10 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = 'https://zebzgmfflxurgtvtgqwc.supabase.co'
-const supabaseKey = 'sb_publishable_ss9UqCP5ObwpukjxJy73Jg_r4AHp_Cy'
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.error("❌ Missing Supabase environment variables. Check your .env file.");
+}
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
